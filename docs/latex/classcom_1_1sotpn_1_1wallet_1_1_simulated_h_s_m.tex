@@ -1,0 +1,98 @@
+\doxysection{com.\+sotpn.\+wallet.\+Simulated\+HSM Class Reference}
+\hypertarget{classcom_1_1sotpn_1_1wallet_1_1_simulated_h_s_m}{}\label{classcom_1_1sotpn_1_1wallet_1_1_simulated_h_s_m}\index{com.sotpn.wallet.SimulatedHSM@{com.sotpn.wallet.SimulatedHSM}}
+
+
+Inheritance diagram for com.\+sotpn.\+wallet.\+Simulated\+HSM:\+
+% FIG 0
+
+
+Collaboration diagram for com.\+sotpn.\+wallet.\+Simulated\+HSM:\+
+% FIG 1
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+synchronized Public\+Key \doxymbox{\hyperlink{classcom_1_1sotpn_1_1wallet_1_1_simulated_h_s_m_a99cd10363fab2a4aeece1c770fe72b4f}{generate\+Key\+Pair}} (String alias)  throws Exception 
+\item 
+synchronized byte\+[$\,$]\+ \doxymbox{\hyperlink{classcom_1_1sotpn_1_1wallet_1_1_simulated_h_s_m_a45c179489d10a0012c7eeb69c81826d2}{sign}} (String alias, byte\+[$\,$]\+ data)  throws Exception 
+\item 
+synchronized Public\+Key \doxymbox{\hyperlink{classcom_1_1sotpn_1_1wallet_1_1_simulated_h_s_m_acea5ab9bf02f3b1c19f5b7c82f929811}{get\+Public\+Key}} (String alias)  throws Exception 
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+A software-\/based simulation of a Hardware Security Module (HSM). It encapsulates private keys in a private memory-\/only map, providing cryptographic services via aliases without exposing sensitive key material. 
+
+\label{doc-func-members}
+\Hypertarget{classcom_1_1sotpn_1_1wallet_1_1_simulated_h_s_m_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classcom_1_1sotpn_1_1wallet_1_1_simulated_h_s_m_a99cd10363fab2a4aeece1c770fe72b4f}\index{com.sotpn.wallet.SimulatedHSM@{com.sotpn.wallet.SimulatedHSM}!generateKeyPair@{generateKeyPair}}
+\index{generateKeyPair@{generateKeyPair}!com.sotpn.wallet.SimulatedHSM@{com.sotpn.wallet.SimulatedHSM}}
+\doxysubsubsection{\texorpdfstring{generateKeyPair()}{generateKeyPair()}}
+{\footnotesize\ttfamily \label{classcom_1_1sotpn_1_1wallet_1_1_simulated_h_s_m_a99cd10363fab2a4aeece1c770fe72b4f} 
+synchronized Public\+Key com.\+sotpn.\+wallet.\+Simulated\+HSM.\+generate\+Key\+Pair (\begin{DoxyParamCaption}\item[{String}]{alias}{}\end{DoxyParamCaption}) throws Exception\hspace{0.3cm}{\ttfamily [inline]}}
+
+Generates a new P-\/256 (secp256r1) EC key pair. 
+\begin{DoxyParams}{Parameters}
+{\em alias} & Identifying name for the key. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The public key. 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em Exception} & on generation errors. \\
+\hline
+\end{DoxyExceptions}
+
+
+Implements \doxymbox{\hyperlink{interfacecom_1_1sotpn_1_1wallet_1_1_key_protection_service_ac4a6fdf1e04203e90cf0f31e3b318b27}{com.\+sotpn.\+wallet.\+Key\+Protection\+Service}}.
+
+\Hypertarget{classcom_1_1sotpn_1_1wallet_1_1_simulated_h_s_m_acea5ab9bf02f3b1c19f5b7c82f929811}\index{com.sotpn.wallet.SimulatedHSM@{com.sotpn.wallet.SimulatedHSM}!getPublicKey@{getPublicKey}}
+\index{getPublicKey@{getPublicKey}!com.sotpn.wallet.SimulatedHSM@{com.sotpn.wallet.SimulatedHSM}}
+\doxysubsubsection{\texorpdfstring{getPublicKey()}{getPublicKey()}}
+{\footnotesize\ttfamily \label{classcom_1_1sotpn_1_1wallet_1_1_simulated_h_s_m_acea5ab9bf02f3b1c19f5b7c82f929811} 
+synchronized Public\+Key com.\+sotpn.\+wallet.\+Simulated\+HSM.\+get\+Public\+Key (\begin{DoxyParamCaption}\item[{String}]{alias}{}\end{DoxyParamCaption}) throws Exception\hspace{0.3cm}{\ttfamily [inline]}}
+
+Retrieves the public key for an alias. 
+\begin{DoxyParams}{Parameters}
+{\em alias} & The key alias. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The public key or null if missing. 
+\end{DoxyReturn}
+
+
+Implements \doxymbox{\hyperlink{interfacecom_1_1sotpn_1_1wallet_1_1_key_protection_service_aadbd3d2e23133535920094aae0dd2c84}{com.\+sotpn.\+wallet.\+Key\+Protection\+Service}}.
+
+\Hypertarget{classcom_1_1sotpn_1_1wallet_1_1_simulated_h_s_m_a45c179489d10a0012c7eeb69c81826d2}\index{com.sotpn.wallet.SimulatedHSM@{com.sotpn.wallet.SimulatedHSM}!sign@{sign}}
+\index{sign@{sign}!com.sotpn.wallet.SimulatedHSM@{com.sotpn.wallet.SimulatedHSM}}
+\doxysubsubsection{\texorpdfstring{sign()}{sign()}}
+{\footnotesize\ttfamily \label{classcom_1_1sotpn_1_1wallet_1_1_simulated_h_s_m_a45c179489d10a0012c7eeb69c81826d2} 
+synchronized byte\+[$\,$]\+ com.\+sotpn.\+wallet.\+Simulated\+HSM.\+sign (\begin{DoxyParamCaption}\item[{String}]{alias}{, }\item[{byte\+[$\,$]\+}]{data}{}\end{DoxyParamCaption}) throws Exception\hspace{0.3cm}{\ttfamily [inline]}}
+
+Signs data using SHA256with\+ECDSA and the key associated with the alias. 
+\begin{DoxyParams}{Parameters}
+{\em alias} & The key alias. \\
+\hline
+{\em data} & Data to sign. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Signature bytes. 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em Exception} & if key not found or error. \\
+\hline
+\end{DoxyExceptions}
+
+
+Implements \doxymbox{\hyperlink{interfacecom_1_1sotpn_1_1wallet_1_1_key_protection_service_aafaf8ddab9ee57d55840ae7862fd9582}{com.\+sotpn.\+wallet.\+Key\+Protection\+Service}}.
+
+
+
+The documentation for this class was generated from the following file:\+\begin{DoxyCompactItemize}
+\item 
+src/\+main/\+java/\+com/\+sotpn/\+wallet/\+Simulated\+HSM.\+java\end{DoxyCompactItemize}

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.sotpn.wallet.Phase2RobustnessTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-03-25T17:40:26" hostname="YASHUGOWDA" time="6.153">
+  <properties/>
+  <testcase name="testAtomicRollbackOnSignatureFailure()" classname="com.sotpn.wallet.Phase2RobustnessTest" time="0.122"/>
+  <testcase name="testRecoveryWithTimeout()" classname="com.sotpn.wallet.Phase2RobustnessTest" time="6.019"/>
+  <testcase name="testInputValidationEmptyIds()" classname="com.sotpn.wallet.Phase2RobustnessTest" time="0.009"/>
+  <system-out><![CDATA[[2026-03-25T17:40:26.626297700Z] [SECURITY-AUDIT] Action: TRANSFER_START | Details: Alice -> Bob (Amount: 100)
+[TOKEN] Locking Token ID: T1 (Owner: MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEgd6xug2Mk4Mmf95WzqlbKxy55NXw4CwV7GZZDOLPkb++jmHwWO5MtXZIZFPrBw0HawYcJN05JsCyAOyynSfo0A==, Amount: 100)
+[2026-03-25T17:40:26.668118200Z] [SECURITY-WARNING] Action: OWNERSHIP_MISMATCH | Details: Token: T1
+[TOKEN] Reverting Token to UNSPENT: T1
+[TOKEN] Locking Token ID: T1 (Owner: MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE3LAoxiMySMwBLDD2OodieU1xwwKQoD0tzlkUpgPq1WR2A1jKQDUGKRurVJsf4BF5FH5N2af3QBclo4Hhu2cf2A==, Amount: 100)
+[RECOVERY] Scanning for orphaned locked tokens...
+[RECOVERY] Scanning for orphaned locked tokens...
+[RECOVERY] Unlocking orphaned token: T1 (Locked for >= 5000ms)
+[TOKEN] Reverting Token to UNSPENT: T1
+[2026-03-25T17:40:32.709138200Z] [SECURITY-AUDIT] Action: TRANSFER_START | Details:  -> Bob (Amount: 100)
+[2026-03-25T17:40:32.710668200Z] [SECURITY-AUDIT] Action: TRANSFER_START | Details: Alice ->  (Amount: 100)
+[2026-03-25T17:40:32.712184900Z] [SECURITY-AUDIT] Action: TRANSFER_START | Details: Alice -> Bob (Amount: 100)
+]]></system-out>
+  <system-err><![CDATA[Mar 25, 2026 11:10:26 PM com.sotpn.wallet.SecurityLogger logSecurityEvent
+INFO: [2026-03-25T17:40:26.626297700Z] [SECURITY-AUDIT] Action: TRANSFER_START | Details: Alice -> Bob (Amount: 100)
+Mar 25, 2026 11:10:26 PM com.sotpn.wallet.SecurityLogger logSecurityWarning
+WARNING: [2026-03-25T17:40:26.668118200Z] [SECURITY-WARNING] Action: OWNERSHIP_MISMATCH | Details: Token: T1
+Mar 25, 2026 11:10:32 PM com.sotpn.wallet.SecurityLogger logSecurityEvent
+INFO: [2026-03-25T17:40:32.709138200Z] [SECURITY-AUDIT] Action: TRANSFER_START | Details:  -> Bob (Amount: 100)
+Mar 25, 2026 11:10:32 PM com.sotpn.wallet.SecurityLogger logSecurityEvent
+INFO: [2026-03-25T17:40:32.710668200Z] [SECURITY-AUDIT] Action: TRANSFER_START | Details: Alice ->  (Amount: 100)
+Mar 25, 2026 11:10:32 PM com.sotpn.wallet.SecurityLogger logSecurityEvent
+INFO: [2026-03-25T17:40:32.712184900Z] [SECURITY-AUDIT] Action: TRANSFER_START | Details: Alice -> Bob (Amount: 100)
+]]></system-err>
+</testsuite>

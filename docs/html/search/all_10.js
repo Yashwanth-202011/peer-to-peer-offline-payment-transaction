@@ -1,0 +1,25 @@
+var searchData=
+[
+  ['save_0',['save',['../classcom_1_1sotpn_1_1wallet_1_1_token_repository.html#ac1b640b933d8de2a7347bb48d0446d97',1,'com.sotpn.wallet.TokenRepository.save()'],['../classcom_1_1sotpn_1_1wallet_1_1_transaction_repository.html#a4a93c40a91e25000fb91bc9a068f6f0d',1,'com.sotpn.wallet.TransactionRepository.save()']]],
+  ['secure_20wallet_1',['Manual Test Cases: SOTPN Secure Wallet',['../md_manual__test__cases.html',1,'']]],
+  ['securityexploittest_2',['SecurityExploitTest',['../classcom_1_1sotpn_1_1wallet_1_1_security_exploit_test.html',1,'com::sotpn::wallet']]],
+  ['securitylogger_3',['SecurityLogger',['../classcom_1_1sotpn_1_1wallet_1_1_security_logger.html',1,'com::sotpn::wallet']]],
+  ['selectandlocktokens_4',['selectAndLockTokens',['../classcom_1_1sotpn_1_1wallet_1_1_token_repository.html#a3d0df12cb02beb39eb5e1d3870f8d11d',1,'com::sotpn::wallet::TokenRepository']]],
+  ['setlocktimeout_5',['setLockTimeout',['../classcom_1_1sotpn_1_1wallet_1_1_recovery_service.html#accfc094909de1b1da053ca4a780b985c',1,'com::sotpn::wallet::RecoveryService']]],
+  ['setsignature_6',['setSignature',['../classcom_1_1sotpn_1_1wallet_1_1_transaction.html#a1be6e8b305cab91fec7609aeea9898d4',1,'com::sotpn::wallet::Transaction']]],
+  ['settxid_7',['setTxId',['../classcom_1_1sotpn_1_1wallet_1_1_transaction.html#a4f42870138016ad48b345fde465eb80c',1,'com::sotpn::wallet::Transaction']]],
+  ['setup_20pre_20conditions_8',['Setup &amp;amp; Pre-conditions',['../md_manual__test__cases.html#autotoc_md2',1,'']]],
+  ['sign_9',['sign',['../interfacecom_1_1sotpn_1_1wallet_1_1_key_protection_service.html#aafaf8ddab9ee57d55840ae7862fd9582',1,'com.sotpn.wallet.KeyProtectionService.sign()'],['../classcom_1_1sotpn_1_1wallet_1_1_simulated_h_s_m.html#a45c179489d10a0012c7eeb69c81826d2',1,'com.sotpn.wallet.SimulatedHSM.sign()']]],
+  ['signdata_10',['signData',['../classcom_1_1sotpn_1_1wallet_1_1_crypto_service.html#ab1355f084438da8603d1fdfa355fe190',1,'com::sotpn::wallet::CryptoService']]],
+  ['simulatedhsm_11',['SimulatedHSM',['../classcom_1_1sotpn_1_1wallet_1_1_simulated_h_s_m.html',1,'com::sotpn::wallet']]],
+  ['simulating_20backend_20receiver_12',['Test Suite 4: Cryptographic Verification (Simulating Backend/Receiver)',['../md_manual__test__cases.html#autotoc_md10',1,'']]],
+  ['sotpn_20secure_20wallet_13',['Manual Test Cases: SOTPN Secure Wallet',['../md_manual__test__cases.html',1,'']]],
+  ['spend_14',['Test Suite 3: Offline Transaction Flow (Create -&amp;gt; Lock -&amp;gt; Spend)',['../md_manual__test__cases.html#autotoc_md8',1,'']]],
+  ['spent_15',['SPENT',['../enumcom_1_1sotpn_1_1wallet_1_1_token_1_1_token_status.html#a92a7434ff2e5cda74839a8947e726a8f',1,'com::sotpn::wallet::Token::TokenStatus']]],
+  ['state_20management_16',['Test Suite 2: Token Storage &amp;amp; State Management',['../md_manual__test__cases.html#autotoc_md6',1,'']]],
+  ['storage_20state_20management_17',['Test Suite 2: Token Storage &amp;amp; State Management',['../md_manual__test__cases.html#autotoc_md6',1,'']]],
+  ['suite_201_3a_20wallet_20initialization_20key_20generation_18',['Test Suite 1: Wallet Initialization &amp;amp; Key Generation',['../md_manual__test__cases.html#autotoc_md4',1,'']]],
+  ['suite_202_3a_20token_20storage_20state_20management_19',['Test Suite 2: Token Storage &amp;amp; State Management',['../md_manual__test__cases.html#autotoc_md6',1,'']]],
+  ['suite_203_3a_20offline_20transaction_20flow_20create_20lock_20spend_20',['Test Suite 3: Offline Transaction Flow (Create -&amp;gt; Lock -&amp;gt; Spend)',['../md_manual__test__cases.html#autotoc_md8',1,'']]],
+  ['suite_204_3a_20cryptographic_20verification_20simulating_20backend_20receiver_21',['Test Suite 4: Cryptographic Verification (Simulating Backend/Receiver)',['../md_manual__test__cases.html#autotoc_md10',1,'']]]
+];

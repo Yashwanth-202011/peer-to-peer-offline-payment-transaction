@@ -1,0 +1,97 @@
+\doxysection{com.\+sotpn.\+wallet.\+Token\+Repository Class Reference}
+\hypertarget{classcom_1_1sotpn_1_1wallet_1_1_token_repository}{}\label{classcom_1_1sotpn_1_1wallet_1_1_token_repository}\index{com.sotpn.wallet.TokenRepository@{com.sotpn.wallet.TokenRepository}}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+synchronized void \doxymbox{\hyperlink{classcom_1_1sotpn_1_1wallet_1_1_token_repository_ac1b640b933d8de2a7347bb48d0446d97}{save}} (\doxymbox{\hyperlink{classcom_1_1sotpn_1_1wallet_1_1_token}{Token}} token)
+\item 
+synchronized \doxymbox{\hyperlink{classcom_1_1sotpn_1_1wallet_1_1_token}{Token}} \doxymbox{\hyperlink{classcom_1_1sotpn_1_1wallet_1_1_token_repository_a09154c5d51061cd58e70105ea149d9d2}{find\+By\+Id}} (String id)
+\item 
+\Hypertarget{classcom_1_1sotpn_1_1wallet_1_1_token_repository_a62d799c0bcbe1b3e99653f0f1d95eb95}\label{classcom_1_1sotpn_1_1wallet_1_1_token_repository_a62d799c0bcbe1b3e99653f0f1d95eb95} 
+synchronized long {\bfseries get\+Available\+Balance} ()
+\item 
+\Hypertarget{classcom_1_1sotpn_1_1wallet_1_1_token_repository_a930181ca31a46554e836286f6bc7bac5}\label{classcom_1_1sotpn_1_1wallet_1_1_token_repository_a930181ca31a46554e836286f6bc7bac5} 
+synchronized boolean {\bfseries has\+Sufficient\+Funds} (long amount)
+\item 
+synchronized List$<$ \doxymbox{\hyperlink{classcom_1_1sotpn_1_1wallet_1_1_token}{Token}} $>$ \doxymbox{\hyperlink{classcom_1_1sotpn_1_1wallet_1_1_token_repository_a3d0df12cb02beb39eb5e1d3870f8d11d}{select\+And\+Lock\+Tokens}} (long amount)
+\item 
+\Hypertarget{classcom_1_1sotpn_1_1wallet_1_1_token_repository_aa1ea994d370b29749eff107910edd604}\label{classcom_1_1sotpn_1_1wallet_1_1_token_repository_aa1ea994d370b29749eff107910edd604} 
+synchronized void {\bfseries spend\+Tokens} (List$<$ \doxymbox{\hyperlink{classcom_1_1sotpn_1_1wallet_1_1_token}{Token}} $>$ tokens)
+\item 
+\Hypertarget{classcom_1_1sotpn_1_1wallet_1_1_token_repository_a44c0c47be782b30a71d3526e0b4a5194}\label{classcom_1_1sotpn_1_1wallet_1_1_token_repository_a44c0c47be782b30a71d3526e0b4a5194} 
+synchronized void {\bfseries unlock\+Tokens} (List$<$ \doxymbox{\hyperlink{classcom_1_1sotpn_1_1wallet_1_1_token}{Token}} $>$ tokens)
+\item 
+\Hypertarget{classcom_1_1sotpn_1_1wallet_1_1_token_repository_a0f2f350715a8ae3ca3ccff1fa16fa2a3}\label{classcom_1_1sotpn_1_1wallet_1_1_token_repository_a0f2f350715a8ae3ca3ccff1fa16fa2a3} 
+synchronized boolean {\bfseries is\+Consistent} ()
+\item 
+\Hypertarget{classcom_1_1sotpn_1_1wallet_1_1_token_repository_ab0d2bce38b533f8c4bab68c449042888}\label{classcom_1_1sotpn_1_1wallet_1_1_token_repository_ab0d2bce38b533f8c4bab68c449042888} 
+synchronized List$<$ \doxymbox{\hyperlink{classcom_1_1sotpn_1_1wallet_1_1_token}{Token}} $>$ {\bfseries cleanup\+Expired\+Tokens} ()
+\item 
+\Hypertarget{classcom_1_1sotpn_1_1wallet_1_1_token_repository_ae277a1f1ea20cc633d07312a68f8d2b4}\label{classcom_1_1sotpn_1_1wallet_1_1_token_repository_ae277a1f1ea20cc633d07312a68f8d2b4} 
+synchronized boolean {\bfseries is\+Unlocked} (String token\+Id)
+\item 
+\Hypertarget{classcom_1_1sotpn_1_1wallet_1_1_token_repository_a283751d12b29a202d3dbeadd4a1492ad}\label{classcom_1_1sotpn_1_1wallet_1_1_token_repository_a283751d12b29a202d3dbeadd4a1492ad} 
+synchronized boolean {\bfseries all\+Unlocked} ()
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Handles the secure storage and lookup of offline tokens. 
+
+\label{doc-func-members}
+\Hypertarget{classcom_1_1sotpn_1_1wallet_1_1_token_repository_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classcom_1_1sotpn_1_1wallet_1_1_token_repository_a09154c5d51061cd58e70105ea149d9d2}\index{com.sotpn.wallet.TokenRepository@{com.sotpn.wallet.TokenRepository}!findById@{findById}}
+\index{findById@{findById}!com.sotpn.wallet.TokenRepository@{com.sotpn.wallet.TokenRepository}}
+\doxysubsubsection{\texorpdfstring{findById()}{findById()}}
+{\footnotesize\ttfamily \label{classcom_1_1sotpn_1_1wallet_1_1_token_repository_a09154c5d51061cd58e70105ea149d9d2} 
+synchronized \doxymbox{\hyperlink{classcom_1_1sotpn_1_1wallet_1_1_token}{Token}} com.\+sotpn.\+wallet.\+Token\+Repository.\+find\+By\+Id (\begin{DoxyParamCaption}\item[{String}]{id}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Retrieves a token by its unique ID. 
+\begin{DoxyParams}{Parameters}
+{\em id} & \doxylink{classcom_1_1sotpn_1_1wallet_1_1_token}{Token} identifier. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The \doxylink{classcom_1_1sotpn_1_1wallet_1_1_token}{Token} object, or null if not found. 
+\end{DoxyReturn}
+\Hypertarget{classcom_1_1sotpn_1_1wallet_1_1_token_repository_ac1b640b933d8de2a7347bb48d0446d97}\index{com.sotpn.wallet.TokenRepository@{com.sotpn.wallet.TokenRepository}!save@{save}}
+\index{save@{save}!com.sotpn.wallet.TokenRepository@{com.sotpn.wallet.TokenRepository}}
+\doxysubsubsection{\texorpdfstring{save()}{save()}}
+{\footnotesize\ttfamily \label{classcom_1_1sotpn_1_1wallet_1_1_token_repository_ac1b640b933d8de2a7347bb48d0446d97} 
+synchronized void com.\+sotpn.\+wallet.\+Token\+Repository.\+save (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classcom_1_1sotpn_1_1wallet_1_1_token}{Token}}}]{token}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Securely saves a token to the repository. 
+\begin{DoxyParams}{Parameters}
+{\em token} & The token to save. \\
+\hline
+\end{DoxyParams}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em Runtime\+Exception} & if a token with the same ID already exists. \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{classcom_1_1sotpn_1_1wallet_1_1_token_repository_a3d0df12cb02beb39eb5e1d3870f8d11d}\index{com.sotpn.wallet.TokenRepository@{com.sotpn.wallet.TokenRepository}!selectAndLockTokens@{selectAndLockTokens}}
+\index{selectAndLockTokens@{selectAndLockTokens}!com.sotpn.wallet.TokenRepository@{com.sotpn.wallet.TokenRepository}}
+\doxysubsubsection{\texorpdfstring{selectAndLockTokens()}{selectAndLockTokens()}}
+{\footnotesize\ttfamily \label{classcom_1_1sotpn_1_1wallet_1_1_token_repository_a3d0df12cb02beb39eb5e1d3870f8d11d} 
+synchronized List$<$ \doxymbox{\hyperlink{classcom_1_1sotpn_1_1wallet_1_1_token}{Token}} $>$ com.\+sotpn.\+wallet.\+Token\+Repository.\+select\+And\+Lock\+Tokens (\begin{DoxyParamCaption}\item[{long}]{amount}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Atomically selects and locks tokens that fulfill the requested amount. Uses sorted locking based on token IDs to prevent deadlocks in concurrent environments. 
+\begin{DoxyParams}{Parameters}
+{\em amount} & The value to fulfill. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A list of newly LOCKED tokens. 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em Illegal\+State\+Exception} & if insufficient funds are available. \\
+\hline
+\end{DoxyExceptions}
+
+
+The documentation for this class was generated from the following file:\+\begin{DoxyCompactItemize}
+\item 
+src/\+main/\+java/\+com/\+sotpn/\+wallet/\+Token\+Repository.\+java\end{DoxyCompactItemize}

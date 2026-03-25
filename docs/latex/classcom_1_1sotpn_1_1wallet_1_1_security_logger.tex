@@ -1,0 +1,48 @@
+\doxysection{com.\+sotpn.\+wallet.\+Security\+Logger Class Reference}
+\hypertarget{classcom_1_1sotpn_1_1wallet_1_1_security_logger}{}\label{classcom_1_1sotpn_1_1wallet_1_1_security_logger}\index{com.sotpn.wallet.SecurityLogger@{com.sotpn.wallet.SecurityLogger}}
+\doxysubsubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+static void \doxymbox{\hyperlink{classcom_1_1sotpn_1_1wallet_1_1_security_logger_a02756de197346e34d155ede33602b40b}{log\+Security\+Event}} (String action, String details)
+\item 
+static void \doxymbox{\hyperlink{classcom_1_1sotpn_1_1wallet_1_1_security_logger_aa1baddda90145668a117445223fc7e75}{log\+Security\+Warning}} (String action, String details)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Provides secure, structured logging for security-\/sensitive events. Enforces that no private keys, full signatures, or sensitive PII are leaked to logs. All logs include an ISO-\/8601 timestamp for auditability. 
+
+\label{doc-func-members}
+\Hypertarget{classcom_1_1sotpn_1_1wallet_1_1_security_logger_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classcom_1_1sotpn_1_1wallet_1_1_security_logger_a02756de197346e34d155ede33602b40b}\index{com.sotpn.wallet.SecurityLogger@{com.sotpn.wallet.SecurityLogger}!logSecurityEvent@{logSecurityEvent}}
+\index{logSecurityEvent@{logSecurityEvent}!com.sotpn.wallet.SecurityLogger@{com.sotpn.wallet.SecurityLogger}}
+\doxysubsubsection{\texorpdfstring{logSecurityEvent()}{logSecurityEvent()}}
+{\footnotesize\ttfamily \label{classcom_1_1sotpn_1_1wallet_1_1_security_logger_a02756de197346e34d155ede33602b40b} 
+void com.\+sotpn.\+wallet.\+Security\+Logger.\+log\+Security\+Event (\begin{DoxyParamCaption}\item[{String}]{action}{, }\item[{String}]{details}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
+
+Logs a successful or non-\/critical security-\/relevant event. 
+\begin{DoxyParams}{Parameters}
+{\em action} & The name of the event (e.\+g., "{}\+TRANSFER\+\_\+\+SUCCESS"{}). \\
+\hline
+{\em details} & Contextual information for audit. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classcom_1_1sotpn_1_1wallet_1_1_security_logger_aa1baddda90145668a117445223fc7e75}\index{com.sotpn.wallet.SecurityLogger@{com.sotpn.wallet.SecurityLogger}!logSecurityWarning@{logSecurityWarning}}
+\index{logSecurityWarning@{logSecurityWarning}!com.sotpn.wallet.SecurityLogger@{com.sotpn.wallet.SecurityLogger}}
+\doxysubsubsection{\texorpdfstring{logSecurityWarning()}{logSecurityWarning()}}
+{\footnotesize\ttfamily \label{classcom_1_1sotpn_1_1wallet_1_1_security_logger_aa1baddda90145668a117445223fc7e75} 
+void com.\+sotpn.\+wallet.\+Security\+Logger.\+log\+Security\+Warning (\begin{DoxyParamCaption}\item[{String}]{action}{, }\item[{String}]{details}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
+
+Logs a high-\/priority security anomaly or potential attack. 
+\begin{DoxyParams}{Parameters}
+{\em action} & The name of the anomaly (e.\+g., "{}\+INVALID\+\_\+\+SIGNATURE"{}). \\
+\hline
+{\em details} & Evidence/\+context of the warning. \\
+\hline
+\end{DoxyParams}
+
+
+The documentation for this class was generated from the following file:\+\begin{DoxyCompactItemize}
+\item 
+src/\+main/\+java/\+com/\+sotpn/\+wallet/\+Security\+Logger.\+java\end{DoxyCompactItemize}

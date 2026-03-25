@@ -1,0 +1,109 @@
+\chapter{Manual Test Cases:\+ SOTPN Secure Wallet }
+\hypertarget{md_manual__test__cases}{}\label{md_manual__test__cases}\index{Manual Test Cases: SOTPN Secure Wallet@{Manual Test Cases: SOTPN Secure Wallet}}
+\label{md_manual__test__cases_autotoc_md1}%
+\Hypertarget{md_manual__test__cases_autotoc_md1}%
+
+
+These test cases cover the manual verification of the Secure Offline Token-\/\+Based Payment Network (SOTPN) Wallet Module.\hypertarget{md_manual__test__cases_autotoc_md2}{}\doxysection{\texorpdfstring{Setup \& Pre-\/conditions}{Setup \& Pre-\/conditions}}\label{md_manual__test__cases_autotoc_md2}
+
+\begin{DoxyItemize}
+\item App installed on two physical Android devices (Device A:\+ Sender, Device B:\+ Receiver).
+\item Device A has a balance of tokens (e.\+g., 5 tokens of value 10 each = Total 50).
+\item Device B has a balance of 0.
+\item Both devices must be completely disconnected from the Internet (Airplane mode ON, Bluetooth/\+\+Wi-\/\+Fi Direct ON).
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md_manual__test__cases_autotoc_md4}{}\doxysubsection{\texorpdfstring{Test Suite 1:\+ Wallet Initialization \& Key Generation}{Test Suite 1:\+ Wallet Initialization \& Key Generation}}\label{md_manual__test__cases_autotoc_md4}
+{\bfseries{TC1.\+1:\+ First-\/time Wallet Setup}}
+\begin{DoxyItemize}
+\item {\bfseries{Action}}:\+ Launch the app for the very first time.
+\item {\bfseries{Expected}}:\+ The app generates a new ECDSA key pair in the Android Keystore. The public key is successfully generated and displayed or stored.
+\item {\bfseries{Pass/\+\+Fail Criteria}}:\+ No crashes. Logs show key creation.
+\end{DoxyItemize}
+
+{\bfseries{TC1.\+2:\+ Persistent Key Storage}}
+\begin{DoxyItemize}
+\item {\bfseries{Action}}:\+ Force close the app and reopen.
+\item {\bfseries{Expected}}:\+ The app does not generate a new key pair. It retrieves the existing public key from the Keystore.
+\item {\bfseries{Pass/\+\+Fail Criteria}}:\+ The public key remains identical to TC1.\+1.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md_manual__test__cases_autotoc_md6}{}\doxysubsection{\texorpdfstring{Test Suite 2:\+ Token Storage \& State Management}{Test Suite 2:\+ Token Storage \& State Management}}\label{md_manual__test__cases_autotoc_md6}
+{\bfseries{TC2.\+1:\+ View Available Balance}}
+\begin{DoxyItemize}
+\item {\bfseries{Action}}:\+ Open the wallet dashboard on Device A.
+\item {\bfseries{Expected}}:\+ Display shows 50 available. All 5 tokens are in the {\ttfamily UNSPENT} state.
+\item {\bfseries{Pass/\+\+Fail Criteria}}:\+ Balance matches the sum of all {\ttfamily UNSPENT} tokens.
+\end{DoxyItemize}
+
+{\bfseries{TC2.\+2:\+ Identify Insufficient Funds}}
+\begin{DoxyItemize}
+\item {\bfseries{Action}}:\+ On Device A, attempt to initiate a transfer of 60 to Device B.
+\item {\bfseries{Expected}}:\+ The app immediately throws an "{}\+Insufficient funds"{} error and prevents the transaction object from being generated.
+\item {\bfseries{Pass/\+\+Fail Criteria}}:\+ No tokens change state. Balance remains 50.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md_manual__test__cases_autotoc_md8}{}\doxysubsection{\texorpdfstring{Test Suite 3:\+ Offline Transaction Flow (Create -\/\texorpdfstring{$>$}{>} Lock -\/\texorpdfstring{$>$}{>} Spend)}{Test Suite 3:\+ Offline Transaction Flow (Create -\/\texorpdfstring{$>$}{>} Lock -\/\texorpdfstring{$>$}{>} Spend)}}\label{md_manual__test__cases_autotoc_md8}
+{\bfseries{TC3.\+1:\+ Valid Token Selection \& Locking (Prepare Phase)}}
+\begin{DoxyItemize}
+\item {\bfseries{Action}}:\+ Device A initiates a transfer of 10 to Device B.
+\item {\bfseries{Expected}}:\+
+\begin{DoxyItemize}
+\item The app selects one token (value 10).
+\item The token state changes from {\ttfamily UNSPENT} to {\ttfamily LOCKED}.
+\item The available balance shown drops to 40.
+\end{DoxyItemize}
+\item {\bfseries{Pass/\+\+Fail Criteria}}:\+ Token cannot be selected for any new concurrent transactions.
+\end{DoxyItemize}
+
+{\bfseries{TC3.\+2:\+ Transaction Generation \& Signing (Commit Phase)}}
+\begin{DoxyItemize}
+\item {\bfseries{Action}}:\+ Continue the transfer from TC3.\+1.
+\item {\bfseries{Expected}}:\+
+\begin{DoxyItemize}
+\item A unique {\ttfamily nonce} (UUID) is generated.
+\item A {\ttfamily tx\+\_\+id} is generated via SHA-\/256(token\+\_\+id + sender + receiver + timestamp + nonce).
+\item The transaction payload is signed via the Keystore private key.
+\end{DoxyItemize}
+\item {\bfseries{Pass/\+\+Fail Criteria}}:\+ The resulting Transaction object has a valid Base-\/64 signature and a valid SHA-\/256 tx\+\_\+id.
+\end{DoxyItemize}
+
+{\bfseries{TC3.\+3:\+ Finalizing Transfer (Receiver ACK)}}
+\begin{DoxyItemize}
+\item {\bfseries{Action}}:\+ Device B successfully receives the transaction and sends an ACK back to Device A.
+\item {\bfseries{Expected}}:\+ On Device A, the {\ttfamily LOCKED} token is marked as {\ttfamily SPENT}. It is permanently removed from the available balance.
+\item {\bfseries{Pass/\+\+Fail Criteria}}:\+ Token state is {\ttfamily SPENT}. Balance is 40.
+\end{DoxyItemize}
+
+{\bfseries{TC3.\+4:\+ Reverting Failed Transfer}}
+\begin{DoxyItemize}
+\item {\bfseries{Action}}:\+ Device A initiates a transfer, the token is {\ttfamily LOCKED}, but the BLE connection fails (no ACK from Device B).
+\item {\bfseries{Expected}}:\+ After a timeout, Device A reverts the transaction. The token state changes from {\ttfamily LOCKED} back to {\ttfamily UNSPENT}.
+\item {\bfseries{Pass/\+\+Fail Criteria}}:\+ Available balance returns to 50. Token can be used again.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md_manual__test__cases_autotoc_md10}{}\doxysubsection{\texorpdfstring{Test Suite 4:\+ Cryptographic Verification (Simulating Backend/\+\+Receiver)}{Test Suite 4:\+ Cryptographic Verification (Simulating Backend/\+\+Receiver)}}\label{md_manual__test__cases_autotoc_md10}
+{\bfseries{TC4.\+1:\+ Valid Signature Verification}}
+\begin{DoxyItemize}
+\item {\bfseries{Action}}:\+ Device B attempts to {\ttfamily verify\+Locally()} the signed transaction payload using Device A\textquotesingle{}s public key.
+\item {\bfseries{Expected}}:\+ The ECDSA signature is validated successfully against the SHA-\/256 hashed payload.
+\item {\bfseries{Pass/\+\+Fail Criteria}}:\+ Verification returns TRUE.
+\end{DoxyItemize}
+
+{\bfseries{TC4.\+2:\+ Tampered Payload Rejection}}
+\begin{DoxyItemize}
+\item {\bfseries{Action}}:\+ Intercept the transaction payload and modify the {\ttfamily amount}, {\ttfamily receiver\+Id}, or {\ttfamily nonce} before sending it to Device B (or manually mutate it).
+\item {\bfseries{Expected}}:\+ Device B attempts to {\ttfamily verify\+Locally()}.
+\item {\bfseries{Pass/\+\+Fail Criteria}}:\+ Verification returns FALSE. Transaction is rejected.
+\end{DoxyItemize}
+
+{\bfseries{TC4.\+3:\+ Double Spend Prevention (Nonce/\+\+Tx\+Id duplication)}}
+\begin{DoxyItemize}
+\item {\bfseries{Action}}:\+ Re-\/broadcast the exact same Transaction object (same tx\+\_\+id, same nonce, valid signature) to Device B or the sync server.
+\item {\bfseries{Expected}}:\+ The receiver or backend detects the duplicate {\ttfamily tx\+\_\+id} /\+ {\ttfamily nonce}.
+\item {\bfseries{Pass/\+\+Fail Criteria}}:\+ The second transaction is rejected as a replay attack. 
+\end{DoxyItemize}

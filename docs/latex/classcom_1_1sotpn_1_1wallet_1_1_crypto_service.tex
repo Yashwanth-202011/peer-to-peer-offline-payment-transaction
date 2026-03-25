@@ -1,0 +1,138 @@
+\doxysection{com.\+sotpn.\+wallet.\+Crypto\+Service Class Reference}
+\hypertarget{classcom_1_1sotpn_1_1wallet_1_1_crypto_service}{}\label{classcom_1_1sotpn_1_1wallet_1_1_crypto_service}\index{com.sotpn.wallet.CryptoService@{com.sotpn.wallet.CryptoService}}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{classcom_1_1sotpn_1_1wallet_1_1_crypto_service_adffc5329c7894bd5aa14e585ddd3bc31}{Crypto\+Service}} ()
+\item 
+\doxymbox{\hyperlink{classcom_1_1sotpn_1_1wallet_1_1_crypto_service_a54466cf27f905f3077baf7ff1fa1d187}{Crypto\+Service}} (\doxymbox{\hyperlink{interfacecom_1_1sotpn_1_1wallet_1_1_key_protection_service}{Key\+Protection\+Service}} key\+Protection\+Service)
+\item 
+Public\+Key \doxymbox{\hyperlink{classcom_1_1sotpn_1_1wallet_1_1_crypto_service_a89b19eb0b160c0bfce3d17227eabf130}{generate\+Key\+Pair}} (String alias)
+\item 
+Public\+Key \doxymbox{\hyperlink{classcom_1_1sotpn_1_1wallet_1_1_crypto_service_a957cda3c307d63f7445d0ac32f568ac9}{get\+Public\+Key}} (String alias)
+\item 
+byte\+[$\,$]\+ \doxymbox{\hyperlink{classcom_1_1sotpn_1_1wallet_1_1_crypto_service_ab1355f084438da8603d1fdfa355fe190}{sign\+Data}} (String alias, byte\+[$\,$]\+ data)
+\item 
+boolean \doxymbox{\hyperlink{classcom_1_1sotpn_1_1wallet_1_1_crypto_service_a3b63deae7336f7f697be7d7d6b812426}{verify\+Signature}} (Public\+Key public\+Key, byte\+[$\,$]\+ data, byte\+[$\,$]\+ signature)
+\item 
+boolean \doxymbox{\hyperlink{classcom_1_1sotpn_1_1wallet_1_1_crypto_service_aa0477d7e5029b7673476b551607a0230}{verify}} (\doxymbox{\hyperlink{classcom_1_1sotpn_1_1wallet_1_1_transaction}{Transaction}} tx, String public\+Key\+Str)
+\item 
+\Hypertarget{classcom_1_1sotpn_1_1wallet_1_1_crypto_service_a444778f455642fc3b40a65328c1027ea}\label{classcom_1_1sotpn_1_1wallet_1_1_crypto_service_a444778f455642fc3b40a65328c1027ea} 
+Public\+Key {\bfseries decode\+Public\+Key} (String key\+Str)  throws Exception 
+\item 
+\Hypertarget{classcom_1_1sotpn_1_1wallet_1_1_crypto_service_a3b8a6dca4fbad16c93bd331e0c4c86bb}\label{classcom_1_1sotpn_1_1wallet_1_1_crypto_service_a3b8a6dca4fbad16c93bd331e0c4c86bb} 
+String {\bfseries sha256} (String input)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Handles offline cryptography. 
+
+\label{doc-constructors}
+\Hypertarget{classcom_1_1sotpn_1_1wallet_1_1_crypto_service_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classcom_1_1sotpn_1_1wallet_1_1_crypto_service_adffc5329c7894bd5aa14e585ddd3bc31}\index{com.sotpn.wallet.CryptoService@{com.sotpn.wallet.CryptoService}!CryptoService@{CryptoService}}
+\index{CryptoService@{CryptoService}!com.sotpn.wallet.CryptoService@{com.sotpn.wallet.CryptoService}}
+\doxysubsubsection{\texorpdfstring{CryptoService()}{CryptoService()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classcom_1_1sotpn_1_1wallet_1_1_crypto_service_adffc5329c7894bd5aa14e585ddd3bc31} 
+com.\+sotpn.\+wallet.\+Crypto\+Service.\+Crypto\+Service (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Default constructor initializing with a simulated HSM provider. \Hypertarget{classcom_1_1sotpn_1_1wallet_1_1_crypto_service_a54466cf27f905f3077baf7ff1fa1d187}\index{com.sotpn.wallet.CryptoService@{com.sotpn.wallet.CryptoService}!CryptoService@{CryptoService}}
+\index{CryptoService@{CryptoService}!com.sotpn.wallet.CryptoService@{com.sotpn.wallet.CryptoService}}
+\doxysubsubsection{\texorpdfstring{CryptoService()}{CryptoService()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classcom_1_1sotpn_1_1wallet_1_1_crypto_service_a54466cf27f905f3077baf7ff1fa1d187} 
+com.\+sotpn.\+wallet.\+Crypto\+Service.\+Crypto\+Service (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{interfacecom_1_1sotpn_1_1wallet_1_1_key_protection_service}{Key\+Protection\+Service}}}]{key\+Protection\+Service}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Constructor allowing injection of a specific key protection service. 
+\begin{DoxyParams}{Parameters}
+{\em key\+Protection\+Service} & The implementation of key storage/\+signing. \\
+\hline
+\end{DoxyParams}
+
+
+\label{doc-func-members}
+\Hypertarget{classcom_1_1sotpn_1_1wallet_1_1_crypto_service_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classcom_1_1sotpn_1_1wallet_1_1_crypto_service_a89b19eb0b160c0bfce3d17227eabf130}\index{com.sotpn.wallet.CryptoService@{com.sotpn.wallet.CryptoService}!generateKeyPair@{generateKeyPair}}
+\index{generateKeyPair@{generateKeyPair}!com.sotpn.wallet.CryptoService@{com.sotpn.wallet.CryptoService}}
+\doxysubsubsection{\texorpdfstring{generateKeyPair()}{generateKeyPair()}}
+{\footnotesize\ttfamily \label{classcom_1_1sotpn_1_1wallet_1_1_crypto_service_a89b19eb0b160c0bfce3d17227eabf130} 
+Public\+Key com.\+sotpn.\+wallet.\+Crypto\+Service.\+generate\+Key\+Pair (\begin{DoxyParamCaption}\item[{String}]{alias}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Generates a new EC key pair within the secure storage and returns the public key. 
+\begin{DoxyParams}{Parameters}
+{\em alias} & Identifying name for the key pair. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The generated Public\+Key. 
+\end{DoxyReturn}
+\Hypertarget{classcom_1_1sotpn_1_1wallet_1_1_crypto_service_a957cda3c307d63f7445d0ac32f568ac9}\index{com.sotpn.wallet.CryptoService@{com.sotpn.wallet.CryptoService}!getPublicKey@{getPublicKey}}
+\index{getPublicKey@{getPublicKey}!com.sotpn.wallet.CryptoService@{com.sotpn.wallet.CryptoService}}
+\doxysubsubsection{\texorpdfstring{getPublicKey()}{getPublicKey()}}
+{\footnotesize\ttfamily \label{classcom_1_1sotpn_1_1wallet_1_1_crypto_service_a957cda3c307d63f7445d0ac32f568ac9} 
+Public\+Key com.\+sotpn.\+wallet.\+Crypto\+Service.\+get\+Public\+Key (\begin{DoxyParamCaption}\item[{String}]{alias}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Retrieves an existing public key from the secure storage by alias. 
+\begin{DoxyParams}{Parameters}
+{\em alias} & Identifying name. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The Public\+Key object. 
+\end{DoxyReturn}
+\Hypertarget{classcom_1_1sotpn_1_1wallet_1_1_crypto_service_ab1355f084438da8603d1fdfa355fe190}\index{com.sotpn.wallet.CryptoService@{com.sotpn.wallet.CryptoService}!signData@{signData}}
+\index{signData@{signData}!com.sotpn.wallet.CryptoService@{com.sotpn.wallet.CryptoService}}
+\doxysubsubsection{\texorpdfstring{signData()}{signData()}}
+{\footnotesize\ttfamily \label{classcom_1_1sotpn_1_1wallet_1_1_crypto_service_ab1355f084438da8603d1fdfa355fe190} 
+byte\+[$\,$]\+ com.\+sotpn.\+wallet.\+Crypto\+Service.\+sign\+Data (\begin{DoxyParamCaption}\item[{String}]{alias}{, }\item[{byte\+[$\,$]\+}]{data}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Signs data using the private key associated with the given alias. The private key itself is NEVER exposed. 
+\begin{DoxyParams}{Parameters}
+{\em alias} & Alias of the key to use. \\
+\hline
+{\em data} & Data to sign. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+byte array of the ECDSA signature. 
+\end{DoxyReturn}
+\Hypertarget{classcom_1_1sotpn_1_1wallet_1_1_crypto_service_aa0477d7e5029b7673476b551607a0230}\index{com.sotpn.wallet.CryptoService@{com.sotpn.wallet.CryptoService}!verify@{verify}}
+\index{verify@{verify}!com.sotpn.wallet.CryptoService@{com.sotpn.wallet.CryptoService}}
+\doxysubsubsection{\texorpdfstring{verify()}{verify()}}
+{\footnotesize\ttfamily \label{classcom_1_1sotpn_1_1wallet_1_1_crypto_service_aa0477d7e5029b7673476b551607a0230} 
+boolean com.\+sotpn.\+wallet.\+Crypto\+Service.\+verify (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classcom_1_1sotpn_1_1wallet_1_1_transaction}{Transaction}}}]{tx}{, }\item[{String}]{public\+Key\+Str}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Verifies the cryptographic integrity of a \doxylink{classcom_1_1sotpn_1_1wallet_1_1_transaction}{Transaction} using a Base64 public key string. 
+\begin{DoxyParams}{Parameters}
+{\em tx} & \doxylink{classcom_1_1sotpn_1_1wallet_1_1_transaction}{Transaction} to verify. \\
+\hline
+{\em public\+Key\+Str} & Base64 encoded X.\+509 public key. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if the signature matches the transaction payload. 
+\end{DoxyReturn}
+\Hypertarget{classcom_1_1sotpn_1_1wallet_1_1_crypto_service_a3b63deae7336f7f697be7d7d6b812426}\index{com.sotpn.wallet.CryptoService@{com.sotpn.wallet.CryptoService}!verifySignature@{verifySignature}}
+\index{verifySignature@{verifySignature}!com.sotpn.wallet.CryptoService@{com.sotpn.wallet.CryptoService}}
+\doxysubsubsection{\texorpdfstring{verifySignature()}{verifySignature()}}
+{\footnotesize\ttfamily \label{classcom_1_1sotpn_1_1wallet_1_1_crypto_service_a3b63deae7336f7f697be7d7d6b812426} 
+boolean com.\+sotpn.\+wallet.\+Crypto\+Service.\+verify\+Signature (\begin{DoxyParamCaption}\item[{Public\+Key}]{public\+Key}{, }\item[{byte\+[$\,$]\+}]{data}{, }\item[{byte\+[$\,$]\+}]{signature}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Verifies a raw ECDSA signature given a public key. 
+\begin{DoxyParams}{Parameters}
+{\em public\+Key} & Key to use for verification. \\
+\hline
+{\em data} & Original data. \\
+\hline
+{\em signature} & Signature bytes. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if valid. 
+\end{DoxyReturn}
+
+
+The documentation for this class was generated from the following file:\+\begin{DoxyCompactItemize}
+\item 
+src/\+main/\+java/\+com/\+sotpn/\+wallet/\+Crypto\+Service.\+java\end{DoxyCompactItemize}

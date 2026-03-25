@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.sotpn.wallet.Phase3MonitoringTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-03-25T17:40:32" hostname="YASHUGOWDA" time="0.016">
+  <properties/>
+  <testcase name="testRepositoryIntegrityCheck()" classname="com.sotpn.wallet.Phase3MonitoringTest" time="0.002"/>
+  <testcase name="testTokenExpiryPreventsSelection()" classname="com.sotpn.wallet.Phase3MonitoringTest" time="0.006"/>
+  <testcase name="testCleanupExpiredTokens()" classname="com.sotpn.wallet.Phase3MonitoringTest" time="0.005"/>
+  <system-out><![CDATA[[2026-03-25T17:40:32.735590300Z] [SECURITY-WARNING] Action: TOKEN-CLEANUP | Details: Removed expired token: T1
+]]></system-out>
+  <system-err><![CDATA[Mar 25, 2026 11:10:32 PM com.sotpn.wallet.SecurityLogger logSecurityWarning
+WARNING: [2026-03-25T17:40:32.735590300Z] [SECURITY-WARNING] Action: TOKEN-CLEANUP | Details: Removed expired token: T1
+]]></system-err>
+</testsuite>

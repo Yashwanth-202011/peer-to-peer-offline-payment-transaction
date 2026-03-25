@@ -1,0 +1,99 @@
+\doxysection{com.\+sotpn.\+wallet.\+Key\+Protection\+Service Interface Reference}
+\hypertarget{interfacecom_1_1sotpn_1_1wallet_1_1_key_protection_service}{}\label{interfacecom_1_1sotpn_1_1wallet_1_1_key_protection_service}\index{com.sotpn.wallet.KeyProtectionService@{com.sotpn.wallet.KeyProtectionService}}
+
+
+Inheritance diagram for com.\+sotpn.\+wallet.\+Key\+Protection\+Service:\+
+% FIG 0
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+Public\+Key \doxymbox{\hyperlink{interfacecom_1_1sotpn_1_1wallet_1_1_key_protection_service_ac4a6fdf1e04203e90cf0f31e3b318b27}{generate\+Key\+Pair}} (String alias)  throws Exception
+\item 
+byte\+[$\,$]\+ \doxymbox{\hyperlink{interfacecom_1_1sotpn_1_1wallet_1_1_key_protection_service_aafaf8ddab9ee57d55840ae7862fd9582}{sign}} (String alias, byte\+[$\,$]\+ data)  throws Exception
+\item 
+Public\+Key \doxymbox{\hyperlink{interfacecom_1_1sotpn_1_1wallet_1_1_key_protection_service_aadbd3d2e23133535920094aae0dd2c84}{get\+Public\+Key}} (String alias)  throws Exception
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Interface for hardware-\/backed or simulated key protection. This service handles sensitive cryptographic operations (key generation and signing) in a way that prevents the application from directly accessing private keys. 
+
+\label{doc-func-members}
+\Hypertarget{interfacecom_1_1sotpn_1_1wallet_1_1_key_protection_service_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{interfacecom_1_1sotpn_1_1wallet_1_1_key_protection_service_ac4a6fdf1e04203e90cf0f31e3b318b27}\index{com.sotpn.wallet.KeyProtectionService@{com.sotpn.wallet.KeyProtectionService}!generateKeyPair@{generateKeyPair}}
+\index{generateKeyPair@{generateKeyPair}!com.sotpn.wallet.KeyProtectionService@{com.sotpn.wallet.KeyProtectionService}}
+\doxysubsubsection{\texorpdfstring{generateKeyPair()}{generateKeyPair()}}
+{\footnotesize\ttfamily \label{interfacecom_1_1sotpn_1_1wallet_1_1_key_protection_service_ac4a6fdf1e04203e90cf0f31e3b318b27} 
+Public\+Key com.\+sotpn.\+wallet.\+Key\+Protection\+Service.\+generate\+Key\+Pair (\begin{DoxyParamCaption}\item[{String}]{alias}{}\end{DoxyParamCaption}) throws Exception}
+
+Generates a new EC key pair within the secure module and returns the public key. 
+\begin{DoxyParams}{Parameters}
+{\em alias} & Identifying name for the key pair. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The generated Public\+Key. 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em Exception} & if key generation fails. \\
+\hline
+\end{DoxyExceptions}
+
+
+Implemented in \doxymbox{\hyperlink{classcom_1_1sotpn_1_1wallet_1_1_simulated_h_s_m_a99cd10363fab2a4aeece1c770fe72b4f}{com.\+sotpn.\+wallet.\+Simulated\+HSM}}.
+
+\Hypertarget{interfacecom_1_1sotpn_1_1wallet_1_1_key_protection_service_aadbd3d2e23133535920094aae0dd2c84}\index{com.sotpn.wallet.KeyProtectionService@{com.sotpn.wallet.KeyProtectionService}!getPublicKey@{getPublicKey}}
+\index{getPublicKey@{getPublicKey}!com.sotpn.wallet.KeyProtectionService@{com.sotpn.wallet.KeyProtectionService}}
+\doxysubsubsection{\texorpdfstring{getPublicKey()}{getPublicKey()}}
+{\footnotesize\ttfamily \label{interfacecom_1_1sotpn_1_1wallet_1_1_key_protection_service_aadbd3d2e23133535920094aae0dd2c84} 
+Public\+Key com.\+sotpn.\+wallet.\+Key\+Protection\+Service.\+get\+Public\+Key (\begin{DoxyParamCaption}\item[{String}]{alias}{}\end{DoxyParamCaption}) throws Exception}
+
+Retrieves an existing public key from the secure storage by alias. 
+\begin{DoxyParams}{Parameters}
+{\em alias} & Identifying name. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The Public\+Key object. 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em Exception} & if the alias is not found. \\
+\hline
+\end{DoxyExceptions}
+
+
+Implemented in \doxymbox{\hyperlink{classcom_1_1sotpn_1_1wallet_1_1_simulated_h_s_m_acea5ab9bf02f3b1c19f5b7c82f929811}{com.\+sotpn.\+wallet.\+Simulated\+HSM}}.
+
+\Hypertarget{interfacecom_1_1sotpn_1_1wallet_1_1_key_protection_service_aafaf8ddab9ee57d55840ae7862fd9582}\index{com.sotpn.wallet.KeyProtectionService@{com.sotpn.wallet.KeyProtectionService}!sign@{sign}}
+\index{sign@{sign}!com.sotpn.wallet.KeyProtectionService@{com.sotpn.wallet.KeyProtectionService}}
+\doxysubsubsection{\texorpdfstring{sign()}{sign()}}
+{\footnotesize\ttfamily \label{interfacecom_1_1sotpn_1_1wallet_1_1_key_protection_service_aafaf8ddab9ee57d55840ae7862fd9582} 
+byte\+[$\,$]\+ com.\+sotpn.\+wallet.\+Key\+Protection\+Service.\+sign (\begin{DoxyParamCaption}\item[{String}]{alias}{, }\item[{byte\+[$\,$]\+}]{data}{}\end{DoxyParamCaption}) throws Exception}
+
+Signs data using the private key associated with the given alias. The private key NEVER leaves the secure module/\+implementation. 
+\begin{DoxyParams}{Parameters}
+{\em alias} & Alias identifying the key to use. \\
+\hline
+{\em data} & Raw data bytes to be signed. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The ECDSA signature bytes. 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em Exception} & if signing fails or key is missing. \\
+\hline
+\end{DoxyExceptions}
+
+
+Implemented in \doxymbox{\hyperlink{classcom_1_1sotpn_1_1wallet_1_1_simulated_h_s_m_a45c179489d10a0012c7eeb69c81826d2}{com.\+sotpn.\+wallet.\+Simulated\+HSM}}.
+
+
+
+The documentation for this interface was generated from the following file:\+\begin{DoxyCompactItemize}
+\item 
+src/\+main/\+java/\+com/\+sotpn/\+wallet/\+Key\+Protection\+Service.\+java\end{DoxyCompactItemize}

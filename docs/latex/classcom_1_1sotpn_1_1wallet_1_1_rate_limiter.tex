@@ -1,0 +1,54 @@
+\doxysection{com.\+sotpn.\+wallet.\+Rate\+Limiter Class Reference}
+\hypertarget{classcom_1_1sotpn_1_1wallet_1_1_rate_limiter}{}\label{classcom_1_1sotpn_1_1wallet_1_1_rate_limiter}\index{com.sotpn.wallet.RateLimiter@{com.sotpn.wallet.RateLimiter}}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{classcom_1_1sotpn_1_1wallet_1_1_rate_limiter_ae522624476c50f514781f19efb529091}{Rate\+Limiter}} (int max\+Requests, long window\+Millis)
+\item 
+boolean \doxymbox{\hyperlink{classcom_1_1sotpn_1_1wallet_1_1_rate_limiter_a6a218cd9ee53490e169279224e826694}{try\+Acquire}} (String user\+Id)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+A thread-\/safe rate limiter that enforces request limits per user within a rolling window. This is used to prevent flooding/\+\+DDoS attacks on the transfer processing engine. 
+
+\label{doc-constructors}
+\Hypertarget{classcom_1_1sotpn_1_1wallet_1_1_rate_limiter_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classcom_1_1sotpn_1_1wallet_1_1_rate_limiter_ae522624476c50f514781f19efb529091}\index{com.sotpn.wallet.RateLimiter@{com.sotpn.wallet.RateLimiter}!RateLimiter@{RateLimiter}}
+\index{RateLimiter@{RateLimiter}!com.sotpn.wallet.RateLimiter@{com.sotpn.wallet.RateLimiter}}
+\doxysubsubsection{\texorpdfstring{RateLimiter()}{RateLimiter()}}
+{\footnotesize\ttfamily \label{classcom_1_1sotpn_1_1wallet_1_1_rate_limiter_ae522624476c50f514781f19efb529091} 
+com.\+sotpn.\+wallet.\+Rate\+Limiter.\+Rate\+Limiter (\begin{DoxyParamCaption}\item[{int}]{max\+Requests}{, }\item[{long}]{window\+Millis}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Constructs a \doxylink{classcom_1_1sotpn_1_1wallet_1_1_rate_limiter}{Rate\+Limiter}. 
+\begin{DoxyParams}{Parameters}
+{\em max\+Requests} & Maximum number of requests allowed per user in the timeframe. \\
+\hline
+{\em window\+Millis} & The duration of the rate-\/limiting window in milliseconds. \\
+\hline
+\end{DoxyParams}
+
+
+\label{doc-func-members}
+\Hypertarget{classcom_1_1sotpn_1_1wallet_1_1_rate_limiter_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classcom_1_1sotpn_1_1wallet_1_1_rate_limiter_a6a218cd9ee53490e169279224e826694}\index{com.sotpn.wallet.RateLimiter@{com.sotpn.wallet.RateLimiter}!tryAcquire@{tryAcquire}}
+\index{tryAcquire@{tryAcquire}!com.sotpn.wallet.RateLimiter@{com.sotpn.wallet.RateLimiter}}
+\doxysubsubsection{\texorpdfstring{tryAcquire()}{tryAcquire()}}
+{\footnotesize\ttfamily \label{classcom_1_1sotpn_1_1wallet_1_1_rate_limiter_a6a218cd9ee53490e169279224e826694} 
+boolean com.\+sotpn.\+wallet.\+Rate\+Limiter.\+try\+Acquire (\begin{DoxyParamCaption}\item[{String}]{user\+Id}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Attempts to acquire capacity for a specific user. 
+\begin{DoxyParams}{Parameters}
+{\em user\+Id} & The ID of the user to check against. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if the request is permitted (within limit), false if throttled. 
+\end{DoxyReturn}
+
+
+The documentation for this class was generated from the following file:\+\begin{DoxyCompactItemize}
+\item 
+src/\+main/\+java/\+com/\+sotpn/\+wallet/\+Rate\+Limiter.\+java\end{DoxyCompactItemize}

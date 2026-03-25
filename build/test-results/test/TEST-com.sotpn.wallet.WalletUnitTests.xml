@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.sotpn.wallet.WalletUnitTests" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-03-25T17:40:33" hostname="YASHUGOWDA" time="0.02">
+  <properties/>
+  <testcase name="testTokenStateTransitionsSuccess()" classname="com.sotpn.wallet.WalletUnitTests" time="0.003"/>
+  <testcase name="testTokenLockingFailsIfAlreadyLocked()" classname="com.sotpn.wallet.WalletUnitTests" time="0.002"/>
+  <testcase name="testDoubleSpendingRaceCondition()" classname="com.sotpn.wallet.WalletUnitTests" time="0.007"/>
+  <testcase name="testRepositoryBalanceAndSelection()" classname="com.sotpn.wallet.WalletUnitTests" time="0.001"/>
+  <testcase name="testTokenRevertFromLocked()" classname="com.sotpn.wallet.WalletUnitTests" time="0.002"/>
+  <system-out><![CDATA[[TOKEN] Locking Token ID: T1 (Owner: MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE+0m861F97wHFHgtkb5xMGHZYwjqMnWiAoLq/qjqavruHL9GapMJr5MA887chWHz0OLp5/jKWTWhenrAQWcO+AQ==, Amount: 10)
+[TOKEN] Marking Token as SPENT: T1
+[TOKEN] Locking Token ID: T1 (Owner: MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEHmDX8xGqBhevQ9ar78RcNIxoSXMXFR7Ssov5ghyRoQQbdwrGbKA3gFfyeAEl71cZx2y/XvtA5AZL/T/3fyPBUA==, Amount: 10)
+[2026-03-25T17:40:33.873664500Z] [SECURITY-AUDIT] Action: TRANSFER_START | Details: UserA -> UserB (Amount: 50)
+[TOKEN] Locking Token ID: T1 (Owner: MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEr5UmPAKUgzlBcG9bziaphfaeTg5rspGfoUqWcu8Axln7ACGfU7Z1Nxjh9huA9x3S7ZN8B+T2UPg6627yxXN0tw==, Amount: 50)
+[2026-03-25T17:40:33.873664500Z] [SECURITY-AUDIT] Action: TRANSFER_START | Details: UserA -> UserC (Amount: 50)
+[TOKEN] Marking Token as SPENT: T1
+[2026-03-25T17:40:33.877442300Z] [SECURITY-AUDIT] Action: TRANSFER_SUCCESS | Details: UserA -> UserB (Amount: 50)
+[TOKEN] Locking Token ID: T1 (Owner: MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEj+XPUi4E2xfELGREyzpFe00qEOzlbYrk2/4HXOaQsZfsSkC9wbI/rSJ/ly7dOFH8ZmZe2ibPD3nPCfbeffIizg==, Amount: 10)
+[TOKEN] Locking Token ID: T2 (Owner: MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEj+XPUi4E2xfELGREyzpFe00qEOzlbYrk2/4HXOaQsZfsSkC9wbI/rSJ/ly7dOFH8ZmZe2ibPD3nPCfbeffIizg==, Amount: 20)
+[TOKEN] Locking Token ID: T1 (Owner: MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEf1ZcF2kmHHs5pTFtB80iWv2ZzWJwUyoBVlrVvSQcgebWwaZYbmtPOAwGf2Z7Bb5aZ1Q2jgM57KXNk2AVGKlcoQ==, Amount: 10)
+[TOKEN] Reverting Token to UNSPENT: T1
+]]></system-out>
+  <system-err><![CDATA[Mar 25, 2026 11:10:33 PM com.sotpn.wallet.SecurityLogger logSecurityEvent
+INFO: [2026-03-25T17:40:33.873664500Z] [SECURITY-AUDIT] Action: TRANSFER_START | Details: UserA -> UserB (Amount: 50)
+Mar 25, 2026 11:10:33 PM com.sotpn.wallet.SecurityLogger logSecurityEvent
+INFO: [2026-03-25T17:40:33.873664500Z] [SECURITY-AUDIT] Action: TRANSFER_START | Details: UserA -> UserC (Amount: 50)
+Mar 25, 2026 11:10:33 PM com.sotpn.wallet.SecurityLogger logSecurityEvent
+INFO: [2026-03-25T17:40:33.877442300Z] [SECURITY-AUDIT] Action: TRANSFER_SUCCESS | Details: UserA -> UserB (Amount: 50)
+]]></system-err>
+</testsuite>

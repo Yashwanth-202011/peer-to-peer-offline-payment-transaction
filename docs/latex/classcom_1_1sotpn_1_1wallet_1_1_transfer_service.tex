@@ -1,0 +1,110 @@
+\doxysection{com.\+sotpn.\+wallet.\+Transfer\+Service Class Reference}
+\hypertarget{classcom_1_1sotpn_1_1wallet_1_1_transfer_service}{}\label{classcom_1_1sotpn_1_1wallet_1_1_transfer_service}\index{com.sotpn.wallet.TransferService@{com.sotpn.wallet.TransferService}}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{classcom_1_1sotpn_1_1wallet_1_1_transfer_service_a4b945f9d2bf093330ee4ed78d996e796}{Transfer\+Service}} (\doxymbox{\hyperlink{classcom_1_1sotpn_1_1wallet_1_1_token_repository}{Token\+Repository}} token\+Repo, \doxymbox{\hyperlink{classcom_1_1sotpn_1_1wallet_1_1_crypto_service}{Crypto\+Service}} crypto\+Service, \doxymbox{\hyperlink{classcom_1_1sotpn_1_1wallet_1_1_transaction_repository}{Transaction\+Repository}} transaction\+Repo)
+\item 
+boolean \doxymbox{\hyperlink{classcom_1_1sotpn_1_1wallet_1_1_transfer_service_ae9293fb12fbf228ad60913e255da6de7}{transfer}} (String sender\+Id, String receiver\+Id, long amount)
+\item 
+boolean \doxymbox{\hyperlink{classcom_1_1sotpn_1_1wallet_1_1_transfer_service_a320d23e25d98607a8c8ff7cdf9961ee4}{transfer}} (String sender\+Id, String receiver\+Id, long amount, String sender\+Public\+Key)
+\item 
+\doxymbox{\hyperlink{classcom_1_1sotpn_1_1wallet_1_1_transaction}{Transaction}} \doxymbox{\hyperlink{classcom_1_1sotpn_1_1wallet_1_1_transfer_service_a898cfb6d81510f7add5682b933b232dc}{prepare\+Transaction}} (String sender\+Id, String receiver\+Id, String token\+Id, long amount)
+\item 
+\Hypertarget{classcom_1_1sotpn_1_1wallet_1_1_transfer_service_a0b8aac5ba389216df774355302f1d8eb}\label{classcom_1_1sotpn_1_1wallet_1_1_transfer_service_a0b8aac5ba389216df774355302f1d8eb} 
+void {\bfseries simulate\+Crash\+After\+Lock} (String token\+Id)
+\item 
+\Hypertarget{classcom_1_1sotpn_1_1wallet_1_1_transfer_service_aa0ccb105b11603586d80b6370c902bbb}\label{classcom_1_1sotpn_1_1wallet_1_1_transfer_service_aa0ccb105b11603586d80b6370c902bbb} 
+void {\bfseries simulate\+Failure\+Mid\+Process} ()
+\item 
+\Hypertarget{classcom_1_1sotpn_1_1wallet_1_1_transfer_service_a72b4620b90b3d1869aa201c015a4d0f4}\label{classcom_1_1sotpn_1_1wallet_1_1_transfer_service_a72b4620b90b3d1869aa201c015a4d0f4} 
+void {\bfseries lock\+Tokens} (String... ids)
+\end{DoxyCompactItemize}
+
+
+\label{doc-constructors}
+\Hypertarget{classcom_1_1sotpn_1_1wallet_1_1_transfer_service_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classcom_1_1sotpn_1_1wallet_1_1_transfer_service_a4b945f9d2bf093330ee4ed78d996e796}\index{com.sotpn.wallet.TransferService@{com.sotpn.wallet.TransferService}!TransferService@{TransferService}}
+\index{TransferService@{TransferService}!com.sotpn.wallet.TransferService@{com.sotpn.wallet.TransferService}}
+\doxysubsubsection{\texorpdfstring{TransferService()}{TransferService()}}
+{\footnotesize\ttfamily \label{classcom_1_1sotpn_1_1wallet_1_1_transfer_service_a4b945f9d2bf093330ee4ed78d996e796} 
+com.\+sotpn.\+wallet.\+Transfer\+Service.\+Transfer\+Service (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classcom_1_1sotpn_1_1wallet_1_1_token_repository}{Token\+Repository}}}]{token\+Repo}{, }\item[{\doxymbox{\hyperlink{classcom_1_1sotpn_1_1wallet_1_1_crypto_service}{Crypto\+Service}}}]{crypto\+Service}{, }\item[{\doxymbox{\hyperlink{classcom_1_1sotpn_1_1wallet_1_1_transaction_repository}{Transaction\+Repository}}}]{transaction\+Repo}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Constructs a \doxylink{classcom_1_1sotpn_1_1wallet_1_1_transfer_service}{Transfer\+Service} with necessary repositories and services. Initializes the rate limiter with a default of 500 requests per second per user. 
+\begin{DoxyParams}{Parameters}
+{\em token\+Repo} & Repository for token state management. \\
+\hline
+{\em crypto\+Service} & Service for cryptographic signing and verification. \\
+\hline
+{\em transaction\+Repo} & Repository for transaction audit logs. \\
+\hline
+\end{DoxyParams}
+
+
+\label{doc-func-members}
+\Hypertarget{classcom_1_1sotpn_1_1wallet_1_1_transfer_service_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classcom_1_1sotpn_1_1wallet_1_1_transfer_service_a898cfb6d81510f7add5682b933b232dc}\index{com.sotpn.wallet.TransferService@{com.sotpn.wallet.TransferService}!prepareTransaction@{prepareTransaction}}
+\index{prepareTransaction@{prepareTransaction}!com.sotpn.wallet.TransferService@{com.sotpn.wallet.TransferService}}
+\doxysubsubsection{\texorpdfstring{prepareTransaction()}{prepareTransaction()}}
+{\footnotesize\ttfamily \label{classcom_1_1sotpn_1_1wallet_1_1_transfer_service_a898cfb6d81510f7add5682b933b232dc} 
+\doxymbox{\hyperlink{classcom_1_1sotpn_1_1wallet_1_1_transaction}{Transaction}} com.\+sotpn.\+wallet.\+Transfer\+Service.\+prepare\+Transaction (\begin{DoxyParamCaption}\item[{String}]{sender\+Id}{, }\item[{String}]{receiver\+Id}{, }\item[{String}]{token\+Id}{, }\item[{long}]{amount}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Prepares a signed \doxylink{classcom_1_1sotpn_1_1wallet_1_1_transaction}{Transaction} object for a specific token transfer. 
+\begin{DoxyParams}{Parameters}
+{\em sender\+Id} & Alias of the sender (used for alias-\/based signing). \\
+\hline
+{\em receiver\+Id} & ID of the receiver. \\
+\hline
+{\em token\+Id} & ID of the token being spent. \\
+\hline
+{\em amount} & Value being transferred. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A fully populated and signed \doxylink{classcom_1_1sotpn_1_1wallet_1_1_transaction}{Transaction} object. 
+\end{DoxyReturn}
+\Hypertarget{classcom_1_1sotpn_1_1wallet_1_1_transfer_service_ae9293fb12fbf228ad60913e255da6de7}\index{com.sotpn.wallet.TransferService@{com.sotpn.wallet.TransferService}!transfer@{transfer}}
+\index{transfer@{transfer}!com.sotpn.wallet.TransferService@{com.sotpn.wallet.TransferService}}
+\doxysubsubsection{\texorpdfstring{transfer()}{transfer()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classcom_1_1sotpn_1_1wallet_1_1_transfer_service_ae9293fb12fbf228ad60913e255da6de7} 
+boolean com.\+sotpn.\+wallet.\+Transfer\+Service.\+transfer (\begin{DoxyParamCaption}\item[{String}]{sender\+Id}{, }\item[{String}]{receiver\+Id}{, }\item[{long}]{amount}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Executes a token transfer between two users using a legacy/\+default key alias. 
+\begin{DoxyParams}{Parameters}
+{\em sender\+Id} & ID of the sender. \\
+\hline
+{\em receiver\+Id} & ID of the receiver. \\
+\hline
+{\em amount} & Total value to transfer. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if the transfer was successful. 
+\end{DoxyReturn}
+\Hypertarget{classcom_1_1sotpn_1_1wallet_1_1_transfer_service_a320d23e25d98607a8c8ff7cdf9961ee4}\index{com.sotpn.wallet.TransferService@{com.sotpn.wallet.TransferService}!transfer@{transfer}}
+\index{transfer@{transfer}!com.sotpn.wallet.TransferService@{com.sotpn.wallet.TransferService}}
+\doxysubsubsection{\texorpdfstring{transfer()}{transfer()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classcom_1_1sotpn_1_1wallet_1_1_transfer_service_a320d23e25d98607a8c8ff7cdf9961ee4} 
+boolean com.\+sotpn.\+wallet.\+Transfer\+Service.\+transfer (\begin{DoxyParamCaption}\item[{String}]{sender\+Id}{, }\item[{String}]{receiver\+Id}{, }\item[{long}]{amount}{, }\item[{String}]{sender\+Public\+Key}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Executes a secure token transfer between two users. Enforces rate limiting, ownership validation, and cryptographic signing. 
+\begin{DoxyParams}{Parameters}
+{\em sender\+Id} & Alias/\+\+ID of the sender. \\
+\hline
+{\em receiver\+Id} & Alias/\+\+ID of the receiver. \\
+\hline
+{\em amount} & Total value to transfer. \\
+\hline
+{\em sender\+Public\+Key} & Base64 encoded public key of the sender for ownership verification. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if the transfer was successful and recorded. 
+\end{DoxyReturn}
+
+
+The documentation for this class was generated from the following file:\+\begin{DoxyCompactItemize}
+\item 
+src/\+main/\+java/\+com/\+sotpn/\+wallet/\+Transfer\+Service.\+java\end{DoxyCompactItemize}

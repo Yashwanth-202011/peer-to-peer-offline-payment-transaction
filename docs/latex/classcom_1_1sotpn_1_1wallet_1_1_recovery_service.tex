@@ -1,0 +1,57 @@
+\doxysection{com.\+sotpn.\+wallet.\+Recovery\+Service Class Reference}
+\hypertarget{classcom_1_1sotpn_1_1wallet_1_1_recovery_service}{}\label{classcom_1_1sotpn_1_1wallet_1_1_recovery_service}\index{com.sotpn.wallet.RecoveryService@{com.sotpn.wallet.RecoveryService}}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{classcom_1_1sotpn_1_1wallet_1_1_recovery_service_acd76b8be56394cf3d93dfc2aa393aec1}{Recovery\+Service}} (\doxymbox{\hyperlink{classcom_1_1sotpn_1_1wallet_1_1_token_repository}{Token\+Repository}} token\+Repo)
+\item 
+void \doxymbox{\hyperlink{classcom_1_1sotpn_1_1wallet_1_1_recovery_service_accfc094909de1b1da053ca4a780b985c}{set\+Lock\+Timeout}} (long lock\+Timeout)
+\item 
+void \doxymbox{\hyperlink{classcom_1_1sotpn_1_1wallet_1_1_recovery_service_af2ea65da2075c1b365b2933251af73d1}{recover}} ()
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Service responsible for recovering the system from inconsistent states, such as orphaned locked tokens after a system crash. 
+
+\label{doc-constructors}
+\Hypertarget{classcom_1_1sotpn_1_1wallet_1_1_recovery_service_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classcom_1_1sotpn_1_1wallet_1_1_recovery_service_acd76b8be56394cf3d93dfc2aa393aec1}\index{com.sotpn.wallet.RecoveryService@{com.sotpn.wallet.RecoveryService}!RecoveryService@{RecoveryService}}
+\index{RecoveryService@{RecoveryService}!com.sotpn.wallet.RecoveryService@{com.sotpn.wallet.RecoveryService}}
+\doxysubsubsection{\texorpdfstring{RecoveryService()}{RecoveryService()}}
+{\footnotesize\ttfamily \label{classcom_1_1sotpn_1_1wallet_1_1_recovery_service_acd76b8be56394cf3d93dfc2aa393aec1} 
+com.\+sotpn.\+wallet.\+Recovery\+Service.\+Recovery\+Service (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classcom_1_1sotpn_1_1wallet_1_1_token_repository}{Token\+Repository}}}]{token\+Repo}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Constructs a \doxylink{classcom_1_1sotpn_1_1wallet_1_1_recovery_service}{Recovery\+Service}. 
+\begin{DoxyParams}{Parameters}
+{\em token\+Repo} & The repository to scan for orphaned tokens. \\
+\hline
+\end{DoxyParams}
+
+
+\label{doc-func-members}
+\Hypertarget{classcom_1_1sotpn_1_1wallet_1_1_recovery_service_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classcom_1_1sotpn_1_1wallet_1_1_recovery_service_af2ea65da2075c1b365b2933251af73d1}\index{com.sotpn.wallet.RecoveryService@{com.sotpn.wallet.RecoveryService}!recover@{recover}}
+\index{recover@{recover}!com.sotpn.wallet.RecoveryService@{com.sotpn.wallet.RecoveryService}}
+\doxysubsubsection{\texorpdfstring{recover()}{recover()}}
+{\footnotesize\ttfamily \label{classcom_1_1sotpn_1_1wallet_1_1_recovery_service_af2ea65da2075c1b365b2933251af73d1} 
+void com.\+sotpn.\+wallet.\+Recovery\+Service.\+recover (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Scans the \doxylink{classcom_1_1sotpn_1_1wallet_1_1_token_repository}{Token\+Repository} and unlocks any tokens that have been LOCKED for longer than the lock\+Timeout, assuming the transaction that locked them has crashed or failed. \Hypertarget{classcom_1_1sotpn_1_1wallet_1_1_recovery_service_accfc094909de1b1da053ca4a780b985c}\index{com.sotpn.wallet.RecoveryService@{com.sotpn.wallet.RecoveryService}!setLockTimeout@{setLockTimeout}}
+\index{setLockTimeout@{setLockTimeout}!com.sotpn.wallet.RecoveryService@{com.sotpn.wallet.RecoveryService}}
+\doxysubsubsection{\texorpdfstring{setLockTimeout()}{setLockTimeout()}}
+{\footnotesize\ttfamily \label{classcom_1_1sotpn_1_1wallet_1_1_recovery_service_accfc094909de1b1da053ca4a780b985c} 
+void com.\+sotpn.\+wallet.\+Recovery\+Service.\+set\+Lock\+Timeout (\begin{DoxyParamCaption}\item[{long}]{lock\+Timeout}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Sets the threshold for considering a token "{}orphaned"{}. 
+\begin{DoxyParams}{Parameters}
+{\em lock\+Timeout} & Time in milliseconds. \\
+\hline
+\end{DoxyParams}
+
+
+The documentation for this class was generated from the following file:\+\begin{DoxyCompactItemize}
+\item 
+src/\+main/\+java/\+com/\+sotpn/\+wallet/\+Recovery\+Service.\+java\end{DoxyCompactItemize}

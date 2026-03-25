@@ -1,0 +1,45 @@
+\doxysection{com.\+sotpn.\+wallet.\+Transaction\+Repository Class Reference}
+\hypertarget{classcom_1_1sotpn_1_1wallet_1_1_transaction_repository}{}\label{classcom_1_1sotpn_1_1wallet_1_1_transaction_repository}\index{com.sotpn.wallet.TransactionRepository@{com.sotpn.wallet.TransactionRepository}}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+synchronized boolean \doxymbox{\hyperlink{classcom_1_1sotpn_1_1wallet_1_1_transaction_repository_a4a93c40a91e25000fb91bc9a068f6f0d}{save}} (\doxymbox{\hyperlink{classcom_1_1sotpn_1_1wallet_1_1_transaction}{Transaction}} tx)
+\item 
+List$<$ \doxymbox{\hyperlink{classcom_1_1sotpn_1_1wallet_1_1_transaction}{Transaction}} $>$ \doxymbox{\hyperlink{classcom_1_1sotpn_1_1wallet_1_1_transaction_repository_aaad54d6a1ecb6a9da8d37df01d501e33}{get\+All}} ()
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Securely stores processed transactions and prevents double-\/spending via replay protection. 
+
+\label{doc-func-members}
+\Hypertarget{classcom_1_1sotpn_1_1wallet_1_1_transaction_repository_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classcom_1_1sotpn_1_1wallet_1_1_transaction_repository_aaad54d6a1ecb6a9da8d37df01d501e33}\index{com.sotpn.wallet.TransactionRepository@{com.sotpn.wallet.TransactionRepository}!getAll@{getAll}}
+\index{getAll@{getAll}!com.sotpn.wallet.TransactionRepository@{com.sotpn.wallet.TransactionRepository}}
+\doxysubsubsection{\texorpdfstring{getAll()}{getAll()}}
+{\footnotesize\ttfamily \label{classcom_1_1sotpn_1_1wallet_1_1_transaction_repository_aaad54d6a1ecb6a9da8d37df01d501e33} 
+List$<$ \doxymbox{\hyperlink{classcom_1_1sotpn_1_1wallet_1_1_transaction}{Transaction}} $>$ com.\+sotpn.\+wallet.\+Transaction\+Repository.\+get\+All (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Returns a copy of all recorded transactions. \begin{DoxyReturn}{Returns}
+List of Transactions. 
+\end{DoxyReturn}
+\Hypertarget{classcom_1_1sotpn_1_1wallet_1_1_transaction_repository_a4a93c40a91e25000fb91bc9a068f6f0d}\index{com.sotpn.wallet.TransactionRepository@{com.sotpn.wallet.TransactionRepository}!save@{save}}
+\index{save@{save}!com.sotpn.wallet.TransactionRepository@{com.sotpn.wallet.TransactionRepository}}
+\doxysubsubsection{\texorpdfstring{save()}{save()}}
+{\footnotesize\ttfamily \label{classcom_1_1sotpn_1_1wallet_1_1_transaction_repository_a4a93c40a91e25000fb91bc9a068f6f0d} 
+synchronized boolean com.\+sotpn.\+wallet.\+Transaction\+Repository.\+save (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classcom_1_1sotpn_1_1wallet_1_1_transaction}{Transaction}}}]{tx}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Atomically saves a transaction if it hasn\textquotesingle{}t been processed before. 
+\begin{DoxyParams}{Parameters}
+{\em tx} & The transaction to record. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if saved successfully, false if a replay was detected. 
+\end{DoxyReturn}
+
+
+The documentation for this class was generated from the following file:\+\begin{DoxyCompactItemize}
+\item 
+src/\+main/\+java/\+com/\+sotpn/\+wallet/\+Transaction\+Repository.\+java\end{DoxyCompactItemize}

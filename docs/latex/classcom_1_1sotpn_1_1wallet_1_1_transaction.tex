@@ -1,0 +1,114 @@
+\doxysection{com.\+sotpn.\+wallet.\+Transaction Class Reference}
+\hypertarget{classcom_1_1sotpn_1_1wallet_1_1_transaction}{}\label{classcom_1_1sotpn_1_1wallet_1_1_transaction}\index{com.sotpn.wallet.Transaction@{com.sotpn.wallet.Transaction}}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{classcom_1_1sotpn_1_1wallet_1_1_transaction_a9599a0aae762cbfbc49c8e0df558ba21}{Transaction}} (String tx\+Id, String token\+Id, String sender\+Id, String receiver\+Id, long amount, long timestamp, String nonce, String signature)
+\item 
+void \doxymbox{\hyperlink{classcom_1_1sotpn_1_1wallet_1_1_transaction_a4f42870138016ad48b345fde465eb80c}{set\+Tx\+Id}} (String tx\+Id)
+\item 
+void \doxymbox{\hyperlink{classcom_1_1sotpn_1_1wallet_1_1_transaction_a1be6e8b305cab91fec7609aeea9898d4}{set\+Signature}} (String signature)
+\item 
+String \doxymbox{\hyperlink{classcom_1_1sotpn_1_1wallet_1_1_transaction_a161cfedf43108acc495ab50811a7f43b}{to\+Signing\+Payload}} ()
+\item 
+\Hypertarget{classcom_1_1sotpn_1_1wallet_1_1_transaction_a339b7a7a4345415a00d3a4724ed8c623}\label{classcom_1_1sotpn_1_1wallet_1_1_transaction_a339b7a7a4345415a00d3a4724ed8c623} 
+String {\bfseries get\+Tx\+Id} ()
+\item 
+\Hypertarget{classcom_1_1sotpn_1_1wallet_1_1_transaction_ad9470fe0b6ea400fabde4b871e866e19}\label{classcom_1_1sotpn_1_1wallet_1_1_transaction_ad9470fe0b6ea400fabde4b871e866e19} 
+String {\bfseries get\+Token\+Id} ()
+\item 
+\Hypertarget{classcom_1_1sotpn_1_1wallet_1_1_transaction_a04ae0db3ff99b50d25e6f598e5bf9859}\label{classcom_1_1sotpn_1_1wallet_1_1_transaction_a04ae0db3ff99b50d25e6f598e5bf9859} 
+String {\bfseries get\+Sender\+Id} ()
+\item 
+\Hypertarget{classcom_1_1sotpn_1_1wallet_1_1_transaction_a202eaa010f6fcb0aba338b2df46ea4e3}\label{classcom_1_1sotpn_1_1wallet_1_1_transaction_a202eaa010f6fcb0aba338b2df46ea4e3} 
+String {\bfseries get\+Receiver\+Id} ()
+\item 
+\Hypertarget{classcom_1_1sotpn_1_1wallet_1_1_transaction_a4d7779f88e4e17fd7fd94b220e28a14a}\label{classcom_1_1sotpn_1_1wallet_1_1_transaction_a4d7779f88e4e17fd7fd94b220e28a14a} 
+long {\bfseries get\+Amount} ()
+\item 
+\Hypertarget{classcom_1_1sotpn_1_1wallet_1_1_transaction_ac069e9d498db441c9ad79cb8005a276c}\label{classcom_1_1sotpn_1_1wallet_1_1_transaction_ac069e9d498db441c9ad79cb8005a276c} 
+long {\bfseries get\+Timestamp} ()
+\item 
+\Hypertarget{classcom_1_1sotpn_1_1wallet_1_1_transaction_aa5a8f99e4020f1ecae94f2311cfaeb77}\label{classcom_1_1sotpn_1_1wallet_1_1_transaction_aa5a8f99e4020f1ecae94f2311cfaeb77} 
+String {\bfseries get\+Nonce} ()
+\item 
+\Hypertarget{classcom_1_1sotpn_1_1wallet_1_1_transaction_a4ce164f9def748a65f3355d8125b7453}\label{classcom_1_1sotpn_1_1wallet_1_1_transaction_a4ce164f9def748a65f3355d8125b7453} 
+String {\bfseries get\+Signature} ()
+\item 
+\Hypertarget{classcom_1_1sotpn_1_1wallet_1_1_transaction_ae2729915f75dc4066d4922ea88c4b35b}\label{classcom_1_1sotpn_1_1wallet_1_1_transaction_ae2729915f75dc4066d4922ea88c4b35b} 
+\doxymbox{\hyperlink{classcom_1_1sotpn_1_1wallet_1_1_transaction_a9599a0aae762cbfbc49c8e0df558ba21}{Transaction}} {\bfseries with\+Signature} (String signature)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Represents a secure transaction transferring ownership of a token. 
+
+\label{doc-constructors}
+\Hypertarget{classcom_1_1sotpn_1_1wallet_1_1_transaction_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classcom_1_1sotpn_1_1wallet_1_1_transaction_a9599a0aae762cbfbc49c8e0df558ba21}\index{com.sotpn.wallet.Transaction@{com.sotpn.wallet.Transaction}!Transaction@{Transaction}}
+\index{Transaction@{Transaction}!com.sotpn.wallet.Transaction@{com.sotpn.wallet.Transaction}}
+\doxysubsubsection{\texorpdfstring{Transaction()}{Transaction()}}
+{\footnotesize\ttfamily \label{classcom_1_1sotpn_1_1wallet_1_1_transaction_a9599a0aae762cbfbc49c8e0df558ba21} 
+com.\+sotpn.\+wallet.\+Transaction.\+Transaction (\begin{DoxyParamCaption}\item[{String}]{tx\+Id}{, }\item[{String}]{token\+Id}{, }\item[{String}]{sender\+Id}{, }\item[{String}]{receiver\+Id}{, }\item[{long}]{amount}{, }\item[{long}]{timestamp}{, }\item[{String}]{nonce}{, }\item[{String}]{signature}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Constructs a new \doxylink{classcom_1_1sotpn_1_1wallet_1_1_transaction}{Transaction}. 
+\begin{DoxyParams}{Parameters}
+{\em tx\+Id} & Unique transaction identifier (usually a hash). \\
+\hline
+{\em token\+Id} & ID of the token being transferred. \\
+\hline
+{\em sender\+Id} & Alias/\+\+ID of the sending entity. \\
+\hline
+{\em receiver\+Id} & Alias/\+\+ID of the receiving entity. \\
+\hline
+{\em amount} & Amount transferred. \\
+\hline
+{\em timestamp} & Creation timestamp. \\
+\hline
+{\em nonce} & Cryptographic nonce to prevent replay attacks. \\
+\hline
+{\em signature} & Cryptographic signature of the payload (Base64). \\
+\hline
+\end{DoxyParams}
+
+
+\label{doc-func-members}
+\Hypertarget{classcom_1_1sotpn_1_1wallet_1_1_transaction_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classcom_1_1sotpn_1_1wallet_1_1_transaction_a1be6e8b305cab91fec7609aeea9898d4}\index{com.sotpn.wallet.Transaction@{com.sotpn.wallet.Transaction}!setSignature@{setSignature}}
+\index{setSignature@{setSignature}!com.sotpn.wallet.Transaction@{com.sotpn.wallet.Transaction}}
+\doxysubsubsection{\texorpdfstring{setSignature()}{setSignature()}}
+{\footnotesize\ttfamily \label{classcom_1_1sotpn_1_1wallet_1_1_transaction_a1be6e8b305cab91fec7609aeea9898d4} 
+void com.\+sotpn.\+wallet.\+Transaction.\+set\+Signature (\begin{DoxyParamCaption}\item[{String}]{signature}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Updates the cryptographic signature. 
+\begin{DoxyParams}{Parameters}
+{\em signature} & Base64 encoded signature. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classcom_1_1sotpn_1_1wallet_1_1_transaction_a4f42870138016ad48b345fde465eb80c}\index{com.sotpn.wallet.Transaction@{com.sotpn.wallet.Transaction}!setTxId@{setTxId}}
+\index{setTxId@{setTxId}!com.sotpn.wallet.Transaction@{com.sotpn.wallet.Transaction}}
+\doxysubsubsection{\texorpdfstring{setTxId()}{setTxId()}}
+{\footnotesize\ttfamily \label{classcom_1_1sotpn_1_1wallet_1_1_transaction_a4f42870138016ad48b345fde465eb80c} 
+void com.\+sotpn.\+wallet.\+Transaction.\+set\+Tx\+Id (\begin{DoxyParamCaption}\item[{String}]{tx\+Id}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Updates the transaction ID (useful during creation/\+tampering tests). 
+\begin{DoxyParams}{Parameters}
+{\em tx\+Id} & The new ID. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classcom_1_1sotpn_1_1wallet_1_1_transaction_a161cfedf43108acc495ab50811a7f43b}\index{com.sotpn.wallet.Transaction@{com.sotpn.wallet.Transaction}!toSigningPayload@{toSigningPayload}}
+\index{toSigningPayload@{toSigningPayload}!com.sotpn.wallet.Transaction@{com.sotpn.wallet.Transaction}}
+\doxysubsubsection{\texorpdfstring{toSigningPayload()}{toSigningPayload()}}
+{\footnotesize\ttfamily \label{classcom_1_1sotpn_1_1wallet_1_1_transaction_a161cfedf43108acc495ab50811a7f43b} 
+String com.\+sotpn.\+wallet.\+Transaction.\+to\+Signing\+Payload (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Generates the canonical string payload used for cryptographic signing and verification. \begin{DoxyReturn}{Returns}
+The pipe-\/delimited payload string. 
+\end{DoxyReturn}
+
+
+The documentation for this class was generated from the following file:\+\begin{DoxyCompactItemize}
+\item 
+src/\+main/\+java/\+com/\+sotpn/\+wallet/\+Transaction.\+java\end{DoxyCompactItemize}
